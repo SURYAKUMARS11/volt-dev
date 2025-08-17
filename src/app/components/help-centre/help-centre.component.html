@@ -1,0 +1,125 @@
+<div class="page-container">
+  <!-- Header -->
+  <div class="page-header">
+    <button class="back-btn" (click)="goBack()">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+    <h2>Help Centre</h2>
+    <div class="header-icon">
+      <i class="fas fa-question-circle"></i>
+    </div>
+  </div>
+
+  <!-- Support Channels -->
+  <div class="section">
+    <div class="section-title">
+      <i class="fas fa-headset"></i>
+      <h3>Get Support</h3>
+    </div>
+    <div class="support-channels">
+      <div class="support-card" *ngFor="let channel of supportChannels" (click)="openSupportChannel(channel.link)">
+        <div class="support-icon">
+          <i [class]="channel.icon"></i>
+        </div>
+        <div class="support-info">
+          <h4>{{channel.name}}</h4>
+          <p>{{channel.description}}</p>
+        </div>
+        <button class="support-btn">
+          {{channel.action}}
+          <i class="fas fa-external-link-alt"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions
+  <div class="section">
+    <div class="section-title">
+      <i class="fas fa-bolt"></i>
+      <h3>Quick Actions</h3>
+    </div>
+    <div class="quick-actions">
+      <div class="action-card">
+        <div class="action-icon">
+          <i class="fas fa-credit-card"></i>
+        </div>
+        <div class="action-info">
+          <h4>Recharge Issues</h4>
+          <p>Having trouble with payments?</p>
+        </div>
+        <i class="fas fa-chevron-right"></i>
+      </div>
+      <div class="action-card">
+        <div class="action-icon">
+          <i class="fas fa-money-bill-wave"></i>
+        </div>
+        <div class="action-info">
+          <h4>Withdrawal Help</h4>
+          <p>Need help with withdrawals?</p>
+        </div>
+        <i class="fas fa-chevron-right"></i>
+      </div>
+      <div class="action-card">
+        <div class="action-icon">
+          <i class="fas fa-user-friends"></i>
+        </div>
+        <div class="action-info">
+          <h4>Referral Support</h4>
+          <p>Questions about referrals?</p>
+        </div>
+        <i class="fas fa-chevron-right"></i>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- FAQ Section -->
+  <div class="section">
+    <div class="section-title">
+      <i class="fas fa-question"></i>
+      <h3>Frequently Asked Questions</h3>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item" *ngFor="let faq of faqItems; let i = index">
+        <div class="faq-question" (click)="toggleFaq(i)">
+          <span>{{faq.question}}</span>
+          <i class="fas fa-chevron-down" [class.rotated]="faq.isOpen"></i>
+        </div>
+        <div class="faq-answer" [class.open]="faq.isOpen">
+          <p>{{faq.answer}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Info -->
+  <div class="section">
+    <div class="section-title">
+      <i class="fas fa-envelope"></i>
+      <h3>Contact Information</h3>
+    </div>
+    <div class="contact-card">
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <div>
+          <strong>Email Support</strong>
+          <p>supportvoltpro.com</p>
+        </div>
+      </div>
+      <!-- <div class="contact-item">
+        <i class="fas fa-phone"></i>
+        <div>
+          <strong>Phone Support</strong>
+          <p>+91 98765 43210</p>
+        </div>
+      </div> -->
+      <div class="contact-item">
+        <i class="fas fa-clock"></i>
+        <div>
+          <strong>Support Hours</strong>
+          <p>24/7 Available</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

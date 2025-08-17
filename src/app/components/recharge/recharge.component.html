@@ -50,7 +50,7 @@
             type="number"
             [(ngModel)]="customAmount"
             (input)="onCustomAmountChange()"
-            placeholder="Enter custom amount (Min ₹500)"
+            placeholder="Enter amount(Min ₹200)"
             class="amount-input">
         </div>
         <p class="recharge-amount-text">Recharge Amount</p>
@@ -88,8 +88,8 @@
   <div class="proceed-section">
     <button
       class="proceed-btn"
-      [disabled]="!selectedAmount || selectedAmount < 500 || !selectedChannel || isLoading"
-      (click)="proceedToPayment()">
+      [disabled]="!selectedAmount || selectedAmount < 200 || !selectedChannel || isLoading"
+      (click)="goPayment()">
       <i class="fas fa-lock"></i>
       Proceed to Pay ₹{{selectedAmount || 0 | number:'1.2-2'}}
     </button>

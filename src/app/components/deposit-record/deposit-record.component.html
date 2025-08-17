@@ -11,26 +11,26 @@
 
   <div class="filter-section">
     <div class="filter-buttons">
-      <button 
-        class="filter-btn" 
+      <button
+        class="filter-btn"
         [class.active]="selectedFilter === 'all'"
         (click)="setFilter('all')">
         All
       </button>
-      <button 
-        class="filter-btn" 
+      <button
+        class="filter-btn"
         [class.active]="selectedFilter === 'pending'"
         (click)="setFilter('pending')">
         Pending
       </button>
-      <button 
-        class="filter-btn" 
+      <button
+        class="filter-btn"
         [class.active]="selectedFilter === 'completed'"
         (click)="setFilter('completed')">
         Completed
       </button>
-      <button 
-        class="filter-btn" 
+      <button
+        class="filter-btn"
         [class.active]="selectedFilter === 'failed'"
         (click)="setFilter('failed')">
         Failed

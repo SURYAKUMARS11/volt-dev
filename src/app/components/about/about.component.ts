@@ -10,10 +10,14 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./about.component.css']
 })
 export class AboutComponent {
+   ngOnInit() {
+    window.scrollTo(0, 0);
+
+  }
 
   constructor(private router: Router) {}
 
   goBack() {
-    this.router.navigate(['/home']);
+    this.router.navigate(['/settings']);
   }
 }

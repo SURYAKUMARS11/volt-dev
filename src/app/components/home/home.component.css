@@ -7,7 +7,10 @@ body{
   background: linear-gradient(135deg, #f093fb 0%, #f5f7fa 50%, #c3cfe2 100%);
   padding-bottom: 80px;
 }
-
+.logo-img {
+  height: 50px;
+  margin-top: 5px;
+}
 .header {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
@@ -189,7 +192,7 @@ body{
   box-shadow: 0 10px 30px rgba(0,0,0,0.1);
   border: 1px solid rgba(255, 255, 255, 0.3);
   display: flex;
-  align-items: center;  
+  align-items: center;
   gap: 12px;
 }
 
@@ -495,6 +498,7 @@ body{
   transform: translateY(-2px);
 }
 
+/* src/app/home/home.component.css */
 /* Referral Section */
 .referral-section {
   padding: 0 20px 15px;
@@ -646,6 +650,14 @@ body{
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
+  opacity: 1; /* Initial state before fade-out */
+}
+
+/* New CSS for the fade-out effect */
+.fade-out {
+  opacity: 0 !important;
+  transition: opacity 1s ease-in-out;
+  pointer-events: none; /* Prevents clicks on the faded-out button */
 }
 
 /* About Section */
@@ -809,12 +821,12 @@ body{
     gap: 12px;
     align-items: stretch;
   }
-  
+
   .referral-stats {
     flex-direction: column;
     gap: 12px;
   }
-  
+
   .trust-badges {
     flex-direction: column;
     gap: 10px;
@@ -826,12 +838,12 @@ body{
   .about-section {
     padding: 0 15px 20px;
   }
-  
+
   .referral-card,
   .about-card {
     padding: 15px;
   }
-  
+
   .referral-header {
     flex-direction: column;
     text-align: center;
@@ -938,59 +950,59 @@ body{
   .header {
     padding: 16px 15px;
   }
-  
+
   .notification-banner {
     margin: 12px 15px;
     padding: 10px 12px;
   }
-  
+
   .banner-content {
     gap: 10px;
   }
-  
+
   .banner-image {
     width: 35px;
     height: 35px;
   }
-  
+
   .banner-title {
     font-size: 0.75rem;
   }
-  
+
   .banner-subtitle {
     font-size: 0.7rem;
   }
-  
+
   .banner-amount {
     font-size: 0.9rem;
     padding: 5px 10px;
   }
-  
+
   .balance-section {
     padding: 0 15px 16px;
   }
-  
+
   .action-section {
     padding: 0 15px 10px;
 
   }
-  
+
   .plans-section {
     padding: 0 15px 12px;
   }
-  
+
   .popup-content {
     margin: 10px;
   }
-  
+
   .popup-buttons {
     flex-direction: column;
   }
-  
+
   .later-btn {
     flex: none;
   }
-  
+
 .action-buttons {
   display: flex;
   flex-wrap: wrap;

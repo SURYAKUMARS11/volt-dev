@@ -59,34 +59,34 @@
 
 
     <div class="team-members-section">
-      <div class="section-title">
-        <i class="fas fa-list"></i>
-        <h3>Team Members ({{ totalReferrals }})</h3>
+  <div class="section-title" (click)="toggleTeamList()" style="cursor: pointer;">
+    <i class="fas fa-list"></i>
+    <h3>Team Members ({{ totalReferrals }})</h3>
+    <i class="fas" [ngClass]="{ 'fa-angle-double-down': !showTeamList, 'fa-angle-double-up': showTeamList }"></i>
+
+  </div>
+
+  <div class="members-list-card">
+    <div class="members-header">
+      <div class="header-item">Phone</div>
+      <div class="header-item">Status</div>
+    </div>
+
+    <div *ngIf="showTeamList" class="members-list">
+      <div class="member-row" *ngFor="let member of teamMembers">
+        <div class="member-phone">{{ member.phone }}</div>
+        <div class="member-status" [class]="member.status">
+          <i class="fas fa-circle"></i>
+          {{ member.status | titlecase }}
+        </div>
       </div>
-      <div class="members-list-card">
-        <div class="members-header">
-          <!-- <div class="header-item">Name</div> -->
-          <div class="header-item">Phone</div>
-          <div class="header-item">Status</div>
-        </div>
-        <div class="members-list">
-          <div class="member-row" *ngFor="let member of teamMembers">
-            <!-- <div class="member-name">
-              <i class="fas fa-user-circle"></i>
-              {{ member.name }}
-            </div> -->
-            <div class="member-phone">{{ member.phone }}</div>
-            <div class="member-status" [class]="member.status">
-              <i class="fas fa-circle"></i>
-              {{ member.status | titlecase }}
-            </div>
-          </div>
-          <div *ngIf="teamMembers.length === 0" class="no-members">
-            <p>No Team. Share max.</p>
-          </div>
-        </div>
+      <div *ngIf="teamMembers.length === 0" class="no-members">
+        <p>No Team. Share max.</p>
       </div>
     </div>
+  </div>
+</div>
+
 
     <div class="benefits-section">
       <div class="section-title">
@@ -97,7 +97,7 @@
         <div class="benefit-rule" *ngFor="let benefit of referralBenefits; let i = index">
           <div class="rule-number">{{ i + 1 }}</div>
           <div class="rule-content">
-            <i class="fas fa-check-circle"></i>
+            <!-- <i class="fas fa-check-circle"></i> -->
             <span class="rule-text">{{ benefit }}</span>
           </div>
         </div>

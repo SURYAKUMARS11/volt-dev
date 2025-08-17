@@ -8,6 +8,31 @@
   align-items: center;
   box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
 }
+.success-popup .popup-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 400px;
+  margin: auto;
+}
+.logo-img {
+  height: 50px;
+  margin-bottom: 1px;
+}
+.success-popup .popup-header h3 {
+  color: #28a745;
+}
+
+.ok-btn {
+  background: #28a745;
+  color: #fff;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
 .loading-spinner {
   display: flex;
   justify-content: center;

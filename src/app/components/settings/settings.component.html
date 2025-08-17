@@ -22,12 +22,12 @@
       <div class="balance-section">
         <div class="balance-item">
           <div class="balance-label">Balance</div>
-          <div class="balance-value">₹{{ balance }}</div>
+          <div class="balance-value">₹{{ balance | number:'1.2-2' }}</div>
         </div>
         <div class="balance-item">
-          <div class="balance-label">Withdrawable</div>
-          <div class="balance-value">₹{{ withdrawableIncome }}</div>
-        </div>
+  <div class="balance-label">Withdrawable</div>
+  <div class="balance-value">₹{{ withdrawableIncome | number:'1.2-2' }}</div>
+</div>
       </div>
       <div class="action-buttons">
         <button class="action-btn recharge" (click)="navigateToRecharge()">
@@ -61,20 +61,25 @@
         <span>Withdrawal Record</span>
         <i class="fas fa-chevron-right"></i>
       </div>
-      <div class="service-item" (click)="navigateToBankCard()">
-        <div class="service-icon"><i class="fas fa-credit-card"></i></div>
-        <span>Bank Card</span>
-        <i class="fas fa-chevron-right"></i>
-      </div>
       <div class="service-item" (click)="navigateToHelpCentre()">
         <div class="service-icon"><i class="fas fa-question-circle"></i></div>
         <span>Help Centre</span>
         <i class="fas fa-chevron-right"></i>
       </div>
+      <div class="service-item" (click)="navigateToAbout()">
+        <div class="service-icon"><i class="fas fa-info-circle"></i></div>
+        <span>About</span>
+        <i class="fas fa-chevron-right"></i>
+      </div>
+      <div class="service-item" (click)="navigateToDownload()">
+        <div class="service-icon"><i class="fas fa-download"></i></div>
+        <span>Download App</span>
+        <i class="fas fa-chevron-right"></i>
+      </div>
     </div>
   </div>
 
-  <div class="section">
+  <!-- <div class="section">
     <div class="section-title">
       <i class="fas fa-user-cog"></i>
       <h3>Account</h3>
@@ -96,7 +101,7 @@
         <i class="fas fa-chevron-right"></i>
       </div>
     </div>
-  </div>
+  </div> -->
 
   <div class="section">
     <button class="logout-btn" (click)="logout()">

@@ -1,0 +1,143 @@
+<div class="page-container">
+  <!-- Header -->
+  <div class="page-header">
+    <button class="back-btn" (click)="goBack()">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+    <h2>Download App</h2>
+    <div class="header-icon">
+      <i class="fas fa-download"></i>
+    </div>
+  </div>
+
+  <!-- App Preview -->
+
+  <!-- Download Buttons -->
+  <div class="section">
+    <div class="section-title">
+      <i class="fas fa-download"></i>
+      <h3>Download Now</h3>
+    </div>
+    <div class="download-buttons">
+      <button class="download-btn android" (click)="downloadAndroidApp()">
+        <div class="download-icon">
+          <i class="fab fa-google-play"></i>
+        </div>
+        <div class="download-info" (click)="installPWA()" style="cursor: pointer;">
+          <span class="download-text">GET IT ON</span>
+          <span class="store-name">By Clicking Here</span>
+        </div>
+      </button>
+
+      <!-- <button class="download-btn ios" (click)="downloadIOSApp()">
+        <div class="download-icon">
+          <i class="fab fa-apple"></i>
+        </div>
+        <div class="download-info">
+          <span class="download-text">Download on the</span>
+          <span class="store-name">App Store</span>
+        </div>
+      </button> -->
+    </div>
+
+    <!-- <button class="share-btn" (click)="shareApp()">
+      <i class="fas fa-share-alt"></i>
+      Share App with Friends
+    </button> -->
+  </div>
+
+  <!-- App Features -->
+  <div class="section">
+    <div class="section-title">
+      <i class="fas fa-star"></i>
+      <h3>App Features</h3>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" *ngFor="let feature of appFeatures">
+        <div class="feature-icon">
+          <i [class]="feature.icon"></i>
+        </div>
+        <h4>{{feature.title}}</h4>
+        <p>{{feature.description}}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why Download -->
+  <div class="section">
+    <div class="section-title">
+      <i class="fas fa-question-circle"></i>
+      <h3>Why Download the App?</h3>
+    </div>
+    <div class="benefits-card">
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <i class="fas fa-rocket"></i>
+        </div>
+        <div class="benefit-text">
+          <h4>Better Performance</h4>
+          <p>Native app performance with faster loading times and smoother animations</p>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <i class="fas fa-bell"></i>
+        </div>
+        <div class="benefit-text">
+          <h4>Instant Notifications</h4>
+          <p>Never miss important updates about your earnings, withdrawals, and bonuses</p>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <i class="fas fa-fingerprint"></i>
+        </div>
+        <div class="benefit-text">
+          <h4>Enhanced Security</h4>
+          <p>Biometric authentication and advanced security features for your account</p>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <i class="fas fa-cloud-download-alt"></i>
+        </div>
+        <div class="benefit-text">
+          <h4>Offline Access</h4>
+          <p>View your account information and transaction history even without internet</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- System Requirements -->
+  <div class="section">
+    <div class="section-title">
+      <i class="fas fa-cog"></i>
+      <h3>System Requirements</h3>
+    </div>
+    <div class="requirements-card">
+      <div class="requirement-section">
+        <h4><i class="fab fa-android"></i> Android</h4>
+        <ul>
+          <li>Android 6.0 or higher</li>
+          <li>2GB RAM minimum</li>
+          <li>50MB free storage</li>
+          <li>Internet connection required</li>
+        </ul>
+      </div>
+
+      <div class="requirement-section">
+        <h4><i class="fab fa-apple"></i> iOS</h4>
+        <ul>
+          <li>iOS 12.0 or later</li>
+          <li>iPhone 6s or newer</li>
+          <li>50MB free storage</li>
+          <li>Internet connection required</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

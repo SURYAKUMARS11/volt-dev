@@ -1,0 +1,204 @@
+<!-- payment.component.html -->
+
+<div class="payment-container">
+  <!-- Header -->
+  <div class="payment-header">
+    <button class="back-btn" (click)="goBack()">
+      <lucide-icon [img]="ArrowLeftIcon" size="20"></lucide-icon>
+    </button>
+    <h2>Complete Payment</h2>
+    <div class="security-badge">
+      <lucide-icon [img]="ShieldIcon" size="16"></lucide-icon>
+    </div>
+  </div>
+
+  <!-- Payment Amount & Timer -->
+  <div class="payment-info-card">
+    <div class="amount-section">
+      <div class="amount-label">Payment Amount</div>
+      <div class="amount-value">₹{{paymentAmount | number}}</div>
+    </div>
+
+    <div class="timer-section" [class.warning]="timeLeft <= 120">
+      <div class="timer-icon">
+        <lucide-icon [img]="ClockIcon" size="25"></lucide-icon>
+      </div>
+      <div class="timer-info">
+        <div class="timer-label">Time Remaining</div>
+        <div class="timer-value">{{formatTime(timeLeft)}}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Method Tabs -->
+  <div class="payment-tabs">
+    <button class="tab-btn" [class.active]="activeTab === 'upi'" (click)="switchTab('upi')">
+      <lucide-icon [img]="CreditCardIcon" size="18"></lucide-icon>
+      Direct Transfer
+    </button>
+    <button class="tab-btn" [class.active]="activeTab === 'qr'" (click)="switchTab('qr')">
+      <lucide-icon [img]="QrCodeIcon" size="18"></lucide-icon>
+      Scan QR Code
+    </button>
+  </div>
+
+  <!-- UPI Direct Transfer -->
+  <div class="payment-method" *ngIf="activeTab === 'upi'">
+    <div class="method-card">
+      <div class="method-header">
+        <h3>UPI Transfer</h3>
+        <div class="trusted-badge">
+          <lucide-icon [img]="CheckCircleIcon" size="14"></lucide-icon>
+          Trusted Gateway
+        </div>
+      </div>
+
+      <div class="upi-details">
+        <div class="detail-item">
+          <label>UPI ID</label>
+          <div class="copy-field">
+            <input type="text" [value]="upiId" readonly class="upi-input">
+            <button class="copy-btn" (click)="copyUpiId()" [class.copied]="upiCopied">
+              <lucide-icon [img]="CopyIcon" size="16" *ngIf="!upiCopied"></lucide-icon>
+              <span *ngIf="upiCopied">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <label>Amount to Pay</label>
+          <div class="amount-display">₹{{paymentAmount | number}}</div>
+        </div>
+
+        <div class="detail-item">
+          <label>Beneficiary Name</label>
+          <div class="beneficiary-name">Volt Capital Pvt Ltd</div>
+        </div>
+      </div>
+
+      <div class="payment-steps">
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <div class="step-text">Copy the UPI ID above</div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <div class="step-text">Open your UPI app and send ₹{{paymentAmount}}</div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">3</div>
+          <div class="step-text">Enter the UTR number below after payment with registered mobile number</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code Payment -->
+  <div class="payment-method" *ngIf="activeTab === 'qr'">
+    <div class="method-card">
+      <div class="method-header">
+        <h3>Scan QR Code</h3>
+        <div class="trusted-badge">
+          <lucide-icon [img]="CheckCircleIcon" size="14"></lucide-icon>
+          Secure Payment
+        </div>
+      </div>
+
+      <div class="qr-section">
+        <div class="qr-code-container">
+          <div class="qr-placeholder">
+            <img src="assets/images/qr.jpg" alt="QR Code" width="150" height="150" />
+            <p>QR Code</p>
+          </div>
+        </div>
+        <div class="qr-amount">
+          <div class="qr-amount-label">Scan to Pay</div>
+          <div class="qr-amount-value">₹{{paymentAmount | number}}</div>
+        </div>
+      </div>
+
+      <div class="payment-steps">
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <div class="step-text">Open any UPI app (GPay, PhonePe, Paytm)</div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <div class="step-text">Scan the QR code above</div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">3</div>
+          <div class="step-text">Verify amount and complete payment</div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">4</div>
+          <div class="step-text">Enter UTR number below after payment with registered mobile number</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="popup-overlay" *ngIf="showPopup">
+    <div class="popup-box">
+      <h3>Success</h3>
+      <p>Amount will be added within 15 minutes.</p>
+      <button (click)="closePopup()">OK</button>
+    </div>
+  </div>
+
+
+  <!-- UTR Input Section -->
+  <div class="utr-section">
+    <div class="utr-card">
+      <h4>Payment Confirmation</h4>
+      <p>After payment, enter your UTR/Transaction ID below with registered mobile number:</p>
+
+      <div class="utr-input-group">
+        <label for="utr">UTR/Transaction ID</label>
+        <input type="text" id="utr" [(ngModel)]="utrNumber" placeholder="Enter 12-digit UTR No" class="utr-input"
+          maxlength="12">
+      </div>
+      <div class="utr-input-group">
+        <label for="utr">Registered Mobile Number</label>
+        <input type="text" id="utr" [(ngModel)]="mobileNumber" placeholder="Enter 10-digit Mob No" class="utr-input"
+          maxlength="10">
+      </div>
+
+      <button class="verify-btn" [disabled]="!utrNumber || utrNumber.length < 12 || isVerifying">
+        <div *ngIf="!isVerifying" class="btn-content" (click)="verifyPayment()">
+          <lucide-icon [img]="CheckCircleIcon" size="18"></lucide-icon>
+          Verify Payment
+        </div>
+        <div *ngIf="isVerifying" class="loading-spinner"></div>
+      </button>
+    </div>
+  </div>
+  <!-- " -->
+  <!-- Security Notice -->
+  <div class="security-notice">
+    <div class="notice-header">
+      <lucide-icon [img]="ShieldIcon" size="20"></lucide-icon>
+      <span>Secure Payment Gateway</span>
+    </div>
+    <div class="notice-content">
+      <div class="notice-item">
+        <lucide-icon [img]="CheckCircleIcon" size="14"></lucide-icon>
+        <span>256-bit SSL encryption</span>
+      </div>
+      <div class="notice-item">
+        <lucide-icon [img]="CheckCircleIcon" size="14"></lucide-icon>
+        <span>RBI approved payment gateway</span>
+      </div>
+      <div class="notice-item">
+        <lucide-icon [img]="CheckCircleIcon" size="14"></lucide-icon>
+        <span>Instant verification system</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Warning Message -->
+  <div class="warning-message" *ngIf="timeLeft <= 120">
+    <lucide-icon [img]="AlertCircleIcon" size="16"></lucide-icon>
+    <span>Payment session will expire in {{formatTime(timeLeft)}}. Please complete payment quickly.</span>
+  </div>
+</div>

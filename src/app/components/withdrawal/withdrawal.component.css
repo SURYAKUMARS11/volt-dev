@@ -13,7 +13,47 @@
   justify-content: space-between;
   box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
 }
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
 
+.popup-box {
+  background: white;
+  padding: 20px 30px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+  width: 300px;
+}
+
+.popup-box h3 {
+  margin-top: 0;
+  color: #28a745;
+}
+
+.popup-box button {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  margin-top: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.popup-box button:hover {
+  background-color: #218838;
+}
+  
 .back-btn {
   background: rgba(255, 255, 255, 0.2);
   border: none;

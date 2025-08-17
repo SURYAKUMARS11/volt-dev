@@ -1,5 +1,5 @@
 <app-loading-spinner [isLoading]="isLoadingSpinner"></app-loading-spinner>
-<div class="home-container" >
+<div class="home-container">
   <div class="header">
     <div class="user-info">
       <div class="app-icon">
@@ -10,9 +10,8 @@
         <p>{{getHiddenPhone()}}</p>
       </div>
     </div>
-    <div class="notification-icon">
-      <i class="fas fa-bell"></i>
-      <span class="notification-badge">1</span>
+    <div>
+      <img src="assets/images/volt-logo.png" alt="Volt Logo" class="logo-img" />
     </div>
   </div>
 
@@ -99,10 +98,9 @@
       </div>
 
       <!-- YouTube -->
-       <!-- (click)="downloadApp()" -->
-     <div class="action-btn" >
+      <div class="action-btn" (click)="installPWA()">
   <div class="btn-icon youtube">
-    <i class="fas fa-download"></i> <!-- Font Awesome download icon -->
+    <i class="fas fa-download"></i>
   </div>
   <span>Download</span>
 </div>
@@ -168,51 +166,60 @@
     </div>
   </div>
 
-  <div class="referral-section">
-    <div class="referral-card">
-      <div class="referral-header">
-        <div class="referral-title">
-          <div class="referral-icon">
-            <i class="fas fa-gift"></i>
-          </div>
-          <div class="referral-text">
-            <h3>Referral Bonus</h3>
-            <p>Invite and earn ₹10 on each sign-up</p>
-          </div>
+<!-- <div class="referral-section">
+  <div class="referral-card">
+    <div class="referral-header">
+      <div class="referral-title">
+        <div class="referral-icon">
+          <i class="fas fa-calendar-check"></i>
         </div>
-
-      </div>
-      <div class="referral-stats">
-        <div class="stat-item">
-          <div class="stat-icon">
-            <i class="fas fa-users"></i>
-          </div>
-          <div class="stat-container">
-            <div class="stat-details">
-              <span class="stat-value">{{totalReferrals}}</span>
-              <span class="stat-label">Total Invites</span>
-            </div>
-
-            <button class="claim-btn" [disabled]="!canClaimBonus" (click)="claimReferralBonus()">
-              <i class="fas fa-hand-holding-usd"></i>
-              {{canClaimBonus ? 'Claim ₹' + pendingBonus : 'No Bonus'}}
-            </button>
-          </div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-icon earnings">
-            <i class="fas fa-coins"></i>
-          </div>
-          <div class="stat-details">
-            <span class="stat-value">₹{{referralEarnings}}</span>
-            <span class="stat-label">Bonus Earned</span>
-          </div>
+        <div class="referral-text">
+          <h3>Daily Login Bonus</h3>
+          <p>Log in daily to claim ₹5</p>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="about-section">
+    <div class="referral-stats">
+      <div class="stat-item">
+        <div class="stat-icon">
+          <i class="fas fa-coins"></i>
+        </div>
+        <div class="stat-container">
+          <div class="stat-details">
+            <span class="stat-value">₹{{todayBonus}}</span>
+            <span class="stat-label">Today's Bonus</span>
+          </div>
+          <!-- The Claim Button Logic with fade-out class -->
+          <!-- <button
+            class="claim-btn"
+            [class.fade-out]="!canClaimToday"
+            [disabled]="!canClaimToday || isLoading"
+            (click)="claimDailyBonus()"
+          >
+            <i class="fas fa-hand-holding-usd" *ngIf="!isLoading"></i>
+            <i class="fas fa-spinner fa-spin" *ngIf="isLoading"></i>
+            {{ isLoading ? 'Claiming...' : (canClaimToday ? 'Claim ₹5' : 'Already Claimed') }}
+          </button>
+        </div> -->
+      <!-- </div> -->
+      <!-- <div class="stat-item">
+        <div class="stat-icon earnings">
+          <i class="fas fa-piggy-bank"></i>
+        </div>
+        <div class="stat-details">
+          <span class="stat-value">₹{{totalDailyEarnings}}</span>
+          <span class="stat-label">Total Daily Earnings</span>
+        </div>
+      </div> -->
+    <!-- </div>
+  </div>
+</div> --> 
+
+
+
+
+  <div class="about-section" style="margin-top: 20px;">
     <div class="about-card">
       <div class="about-header">
         <div class="about-title">

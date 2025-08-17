@@ -32,12 +32,12 @@ export class WithdrawalRecordComponent implements OnInit {
   selectedFilter: string = 'all';
   records: WithdrawalRecord[] = [];
   filteredRecords: WithdrawalRecord[] = [];
-  
+
   isLoading: boolean = true;
   errorMessage: string | null = null;
-  
+
   constructor(
-    private router: Router, 
+    private router: Router,
     private http: HttpClient,
     private supabaseService: SupabaseService
   ) {}
@@ -45,7 +45,7 @@ export class WithdrawalRecordComponent implements OnInit {
   async ngOnInit(): Promise<void> {
     this.isLoading = true;
     this.errorMessage = null;
-    
+
     try {
       const user = await this.supabaseService.getUser();
       if (user) {
@@ -63,7 +63,7 @@ export class WithdrawalRecordComponent implements OnInit {
 
   async loadRecords(userId: string) {
     const backendUrl = `${environment.backendApiUrl}/user/withdrawal-records/${userId}`;
-    
+
     try {
       const response = await lastValueFrom(
         this.http.get<{success: boolean; records: WithdrawalRecord[]}>(backendUrl)
@@ -110,6 +110,6 @@ export class WithdrawalRecordComponent implements OnInit {
   }
 
   goBack() {
-    this.router.navigate(['/home']);
+    this.router.navigate(['/settings']);
   }
 }

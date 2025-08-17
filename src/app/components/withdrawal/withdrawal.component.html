@@ -17,7 +17,13 @@
       <span>Loading...</span>
     </div>
   </div>
-
+<!-- <div class="popup-overlay" *ngIf="showPopup">
+    <div class="popup-box">
+      <h3>Success</h3>
+      <p>Withdrawal request has been submitted successfully.</p>
+      <button (click)="closePopup()">OK</button>
+    </div>
+  </div> -->
   <!-- Message Card -->
   <div *ngIf="withdrawalMessage" class="message-section">
     <div class="message-card" [ngClass]="withdrawalMessage.type">
@@ -68,6 +74,9 @@
             <option [ngValue]="300">300</option>
             <option [ngValue]="500">500</option>
             <option [ngValue]="1000">1000</option>
+            <option [ngValue]="2000">2000</option>
+            <option [ngValue]="2500">2500</option>
+            <option [ngValue]="3000">3000</option>
             <option [ngValue]="4000">4000</option>
           </select>
           <i class="fas fa-money-bill-wave input-icon"></i>

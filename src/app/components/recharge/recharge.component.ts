@@ -23,22 +23,28 @@ export class RechargeComponent implements OnInit {
   selectedAmount: number = 0;
   customAmount: string = '';
   selectedChannel: string = '';
+  
   // This will now exclusively display the recharged_amount
   currentBalance: number = 0;
   userId: string | null = null;
-
+  paymentChannels = [
+    { id: 'channel1', name: 'Razorpay', icon: 'fas fa-credit-card', upiId: 'voltearning@ptyes' },
+    { id: 'channel2', name: 'Paypal', icon: 'fas fa-mobile-alt', upiId: 'voltearning@ptaxis' },
+    { id: 'channel3', name: 'Stripe ', icon: 'fas fa-university', upiId: 'voltearning@pthdfc' },
+  ];
   isLoading: boolean = false;
   rechargeMessage: { type: 'success' | 'error' | 'info'; text: string } | null = null;
 
-  quickAmounts = [500, 1000, 1500, 2000, 3000, 4000, 6000, 8000];
-  paymentChannels = [
-    { id: 'channelA', name: 'UPI Gateway', icon: 'fas fa-money-check-alt' },
-  ];
+  quickAmounts = [200, 500, 1000, 1500, 2000, 3000];
+  // paymentChannels = [
+  //   { id: 'channelA', name: 'UPI Gateway', icon: 'fas fa-money-check-alt' },
+  // ];
   rechargeRules = [
-    'Minimum recharge amount is ₹500. All transactions are processed instantly or within 5 mins.',
-    'Recharge amount will be reflected in your wallet balance immediately after successful payment.',
-    'Payments are processed through Razorpay, a secure payment gateway.',
-    'For any payment issues, please contact customer support within 24 hours.'
+    'Deposit Timings: 8:00 AM to 8:00 PM.',
+    'Recharge amount must be 200 or more.',
+    'Payment channels: Choose any',
+    'All transactions are processed within 15 minutes.',
+    'For any issues, contact customer support within 24 hours.'
   ];
 
   private flaskApiBaseUrl = environment.backendApiUrl;
@@ -100,15 +106,16 @@ export class RechargeComponent implements OnInit {
     this.customAmount = '';
     this.rechargeMessage = null;
   }
+  
 
   onCustomAmountChange() {
     if (this.customAmount) {
       const amount = parseInt(this.customAmount);
-      if (!isNaN(amount) && amount >= 500) {
+      if (!isNaN(amount) && amount >= 200) {
         this.selectedAmount = amount;
         this.rechargeMessage = null;
-      } else if (amount < 500 && amount > 0) {
-        this.rechargeMessage = { type: 'info', text: 'Minimum recharge amount is ₹500.' };
+      } else if (amount < 200 && amount > 0) {
+        this.rechargeMessage = { type: 'info', text: 'Minimum recharge amount is ₹200.' };
         this.selectedAmount = 0;
       } else {
         this.selectedAmount = 0;
@@ -118,8 +125,8 @@ export class RechargeComponent implements OnInit {
     }
   }
 
-  selectPaymentChannel(channel: string) {
-    this.selectedChannel = channel;
+  selectPaymentChannel(channelId: string) {
+    this.selectedChannel = channelId;
     this.rechargeMessage = null;
   }
 
@@ -133,8 +140,8 @@ export class RechargeComponent implements OnInit {
       return;
     }
 
-    if (this.selectedAmount < 500) {
-      this.rechargeMessage = { type: 'error', text: 'Please select a valid amount (minimum ₹500).' };
+    if (this.selectedAmount < 200) {
+      this.rechargeMessage = { type: 'error', text: 'Please select a valid amount (minimum ₹200).' };
       return;
     }
     if (!this.selectedChannel) {
@@ -259,6 +266,52 @@ export class RechargeComponent implements OnInit {
       console.log('Frontend: isLoading set to false after initial error.');
     }
   }
+
+  goPayment() {
+    // 1. Get the current hour to check against the time window.
+    const now = new Date();
+    const currentHour = now.getHours();
+    const startHour = 8;
+    const endHour = 20;
+
+    // 2. Perform the time-based check first.
+    if (currentHour < startHour || currentHour >= endHour) {
+        this.rechargeMessage = { type: 'error', text: 'Deposit timing is from 8:00 AM to 8:00 PM.' };
+        return; // Stop execution if outside the allowed time.
+    }
+
+    // 3. If time is valid, perform the amount and channel checks.
+    if (!this.selectedAmount || this.selectedAmount < 200) {
+        this.rechargeMessage = { type: 'error', text: 'Please select a valid amount (minimum ₹200).' };
+        return;
+    }
+
+    if (!this.selectedChannel) {
+        this.rechargeMessage = { type: 'error', text: 'Please select a payment channel.' };
+        return;
+    }
+
+    // Set loading state to prevent multiple clicks
+    this.isLoading = true;
+    this.rechargeMessage = null;
+
+    // 4. Find the selected channel object to get its UPI ID.
+    const channel = this.paymentChannels.find(c => c.id === this.selectedChannel);
+
+    if (channel) {
+        // 5. Navigate to the payment page, passing both amount and the specific UPI ID.
+        this.router.navigate(['/payment'], {
+            queryParams: {
+                amount: this.selectedAmount,
+                upiId: channel.upiId // This is the new feature you wanted to add!
+            }
+        });
+    } else {
+        // Handle case where the selected channel is not found
+        this.rechargeMessage = { text: 'Selected payment channel not found.', type: 'error' };
+        this.isLoading = false;
+    }
+}
 
   goBack() {
     this.router.navigate(['/home']);
